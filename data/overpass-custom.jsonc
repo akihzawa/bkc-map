@@ -119,6 +119,21 @@
                 "fill-opacity": 0.25
             }
         },
+                "bus_stop": {
+            "overpass": [
+                "nwr[\"highway\"=\"bus_stop\"]"
+            ],
+            "tags": [
+                "highway=bus_stop"
+            ],
+            "expression": {
+                "poiView": true,
+                "viewArea": false,
+                "stroke": "#606060",
+                "stroke-width": 0,
+                "fill-opacity": 0.25
+            }
+        },
         "parking": {
             "overpass": [
                 "nwr[\"amenity\"=\"parking\"]"

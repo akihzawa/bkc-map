@@ -136,6 +136,7 @@
             "historic": 16,
             "natural": 16,
             "amenity": 16,
+            "bus_stop": 16,
             "shop": 16,
             "indoor": 18,
             "parking": 16
