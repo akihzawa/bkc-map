@@ -173,9 +173,13 @@ class OSMbasic {
         }
 
         const directionsUrl = cMapMaker.getDirectionsUrl?.(tags.id);
-        const directionsHtml = directionsUrl
-            ? `<div class="flex-row mt-1 me-3"><a class="btn btn-sm btn-outline-primary" href="${directionsUrl.replace(/&/g, "&amp;")}" target="_blank" rel="noopener noreferrer" title="${glot.get("directions_google_maps")}"><i class="fa-solid fa-route me-1" aria-hidden="true"></i>${glot.get("directions_open")}</a></div>`
-            : "";
+        const useValhalla = directionsUrl && typeof valhallaRoute !== "undefined" && valhallaRoute.isEnabled();
+        const osmidAttr = String(tags.id).replace(/[&"<>']/g, char =>
+            ({ "&": "&amp;", '"': "&quot;", "<": "&lt;", ">": "&gt;", "'": "&#39;" })[char]);
+        const directionsHtml = !directionsUrl ? ""
+            : useValhalla
+                ? `<div class="flex-row mt-1 me-3"><button type="button" class="btn btn-sm btn-outline-primary" data-osmid="${osmidAttr}" onclick="valhallaRoute.routeToOsmid(this.dataset.osmid)"><i class="fa-solid fa-route me-1" aria-hidden="true"></i>${glot.get("directions_open")}</button></div>`
+                : `<div class="flex-row mt-1 me-3"><a class="btn btn-sm btn-outline-primary" href="${directionsUrl.replace(/&/g, "&amp;")}" target="_blank" rel="noopener noreferrer" title="${glot.get("directions_google_maps")}"><i class="fa-solid fa-route me-1" aria-hidden="true"></i>${glot.get("directions_open")}</a></div>`;
 
         const hasPersonalControls = Conf.etc.localSave !== ""
             && (Conf.etc.showVisited !== false || Conf.etc.showFavorite !== false || Conf.etc.showPersonalMemo !== false);

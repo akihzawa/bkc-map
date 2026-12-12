@@ -49,6 +49,7 @@
                 "./lib/photomarkerlib.js",
                 "./lib/mapillustrations.js",
                 "./lib/indoorlib.js",
+                "./lib/valhallaroute.js",
                 "./cmapmaker.js"
             ]
         }

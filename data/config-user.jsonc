@@ -518,6 +518,13 @@
         "use": false
     },
     "directions": {
-        "use": false
+        "use": true,
+        "provider": "valhalla", // "valhalla": 地図上に徒歩経路を描く / 未指定: Googleマップを開く
+        "valhalla": {
+            "url": "https://valhalla1.openstreetmap.de/route", // FOSSGISの公開サーバー（1秒1回まで）
+            "costing": "pedestrian",
+            "language": "ja-JP",
+            "googleLink": true
+        }
     }
 }

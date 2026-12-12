@@ -1655,8 +1655,8 @@ class CMapMaker extends IndoorControl {
         return winCont.setSidebar()
     }
 
-    getDirectionsUrl(osmid) {
-        if (Conf.directions?.use !== true) return "";
+    getDirectionsLngLat(osmid) {   // 経路の目的地 [経度, 緯度]。見つからなければnull
+        if (Conf.directions?.use !== true) return null;
         const linker = window.areaFeatureLinker;
         const areaId = linker?.resolveAreaId(osmid) || osmid;
         const area = linker?.getAreaRecord(osmid);
@@ -1667,12 +1667,19 @@ class CMapMaker extends IndoorControl {
                 || position.slice(0, 2).some(value => value == null || String(value).trim() === "")) continue;
             const [lng, lat] = position.map(Number);
             if (!Number.isFinite(lng) || !Number.isFinite(lat) || Math.abs(lng) > 180 || Math.abs(lat) > 90) continue;
-            const url = new URL("https://www.google.com/maps/dir/");
-            url.searchParams.set("api", "1");
-            url.searchParams.set("destination", `${lat},${lng}`);
-            return url.href;
+            return [lng, lat];
         }
-        return "";
+        return null;
+    }
+
+    getDirectionsUrl(osmid) {
+        const position = this.getDirectionsLngLat(osmid);
+        if (!position) return "";
+        const [lng, lat] = position;
+        const url = new URL("https://www.google.com/maps/dir/");
+        url.searchParams.set("api", "1");
+        url.searchParams.set("destination", `${lat},${lng}`);
+        return url.href;
     }
 
     async shareURL(actid) { // URL共有機能
