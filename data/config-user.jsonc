@@ -137,6 +137,7 @@
             "natural": 16,
             "amenity": 16,
             "bus_stop": 16,
+            "building": 17,
             "shop": 16,
             "indoor": 18,
             "parking": 16
